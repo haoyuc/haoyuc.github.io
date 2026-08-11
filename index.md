@@ -191,7 +191,7 @@ html.is-pressing-action .interaction-cursor svg {
 .section-desc {
 	margin-top: 16px;
 	max-width: 260px;
-	font-size: 14px;
+	font-size: 16px;
 	line-height: 1.4;
 	color: var(--color-muted);
 }
@@ -413,6 +413,10 @@ html.is-pressing-action .interaction-cursor svg {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
 	gap: var(--col-gap);
+}
+
+.news-grid {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .expertise-media {
@@ -1771,7 +1775,6 @@ html.js .news-card[data-reveal].is-revealed:focus-visible {
 					<a href="#" data-copy-value="haoyuc98" aria-label="Copy WeChat ID">
 						<span class="copy-content">WeChat<span class="copy-value" aria-hidden="true">: haoyuc98</span></span>
 					</a>
-					<a href="https://haoyuchen.com/assets/file/HaoyuChen_CV.pdf" target="_blank" rel="noopener">Download CV</a>
 				</div>
 			</div>
 			<div class="section-body">
@@ -1791,17 +1794,25 @@ html.js .news-card[data-reveal].is-revealed:focus-visible {
 		<!-- ============================= NEWS ============================= -->
 		<section class="section section--news" id="news">
 			<div class="section-aside">
-				<h2 class="section-title">News<span class="count">[1]</span></h2>
+				<h2 class="section-title">News<span class="count">[2]</span></h2>
 			</div>
 			<div class="section-body">
 				<div class="expertise-grid news-grid">
+					<article class="expertise-card news-card" data-reveal data-news-card data-news-id="wan30" role="button" tabindex="0" aria-haspopup="dialog" aria-expanded="false" aria-label="Open news detail: WAN 3.0 is released!">
+						<div class="expertise-media">
+							<img src="../assets/images/news/wan3.png" alt="">
+						</div>
+						<p class="news-date">August 2026</p>
+						<h3 class="expertise-name">WAN 3.0 is released!</h3>
+						<p class="expertise-text">I was a core contributor to the model’s post-training.</p>
+					</article>
 					<article class="expertise-card news-card" data-reveal data-news-card data-news-id="wan" role="button" tabindex="0" aria-haspopup="dialog" aria-expanded="false" aria-label="Open news detail: WAN 2.7 is released!">
 						<div class="expertise-media">
 							<img src="../assets/images/news/wan27.avif" alt="">
 						</div>
 						<p class="news-date">April 2026</p>
 						<h3 class="expertise-name">WAN 2.7 is released!</h3>
-						<p class="expertise-text">WAN 2.7, our latest video generation model, is out.</p>
+						<p class="expertise-text">I was a core contributor to the model’s post-training.</p>
 					</article>
 				</div>
 			</div>
@@ -1846,7 +1857,7 @@ html.js .news-card[data-reveal].is-revealed:focus-visible {
 		<section class="section section--journal" id="publications">
 			<div class="section-aside">
 				<h2 class="section-title">Publications<span class="count">[10]</span></h2>
-				<p class="section-desc">Selected first-author work. Full list available on Google Scholar.</p>
+				<p class="section-desc">First-author publications.</p>
 			</div>
 			<div class="section-body">
 				<ul class="list">
@@ -1861,7 +1872,7 @@ html.js .news-card[data-reveal].is-revealed:focus-visible {
 									<a class="pub-link" href="https://arxiv.org/abs/2603.07540" target="_blank" rel="noopener">PDF</a>
 								</span>
 							</span>
-							<span class="list-year">arXiv 2026</span>
+							<span class="list-year">SIGGRAPH Asia 2026</span>
 						</div>
 					</li>
 					<li class="list-row" data-reveal>
@@ -2362,6 +2373,18 @@ html.js .news-card[data-reveal].is-revealed:focus-visible {
 	   News detail experiments
 	   ---------------------------------------------------------------------- */
 	const NEWS_DETAILS = {
+		wan30: {
+			kicker: '',
+			date: 'August 2026',
+			title: 'WAN 3.0 is released!',
+			image: '../assets/images/news/wan3.png',
+			summary: 'WAN 3.0, our next-generation video generation model from Tongyi Lab, is now released.',
+			body: [
+				'I was a core contributor to the model\u2019s post-training.',
+				'WAN 3.0 supports unified multimodal inputs and can generate coherent videos up to 30 seconds long in a single pass.'
+			],
+			tags: []
+		},
 		wan: {
 			kicker: '',
 			date: 'April 2026',
