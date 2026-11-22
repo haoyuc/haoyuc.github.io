@@ -1957,7 +1957,7 @@ html.js .news-card[data-reveal].is-revealed:focus-visible {
 			<a class="nav-link" href="#news">News<span class="nav-count">[2]</span></a>
 			<a class="nav-link" href="#experience">Experience<span class="nav-count">[4]</span></a>
 			<a class="nav-link" href="#publications">Publications<span class="nav-count">[10]</span></a>
-			<a class="nav-link" href="#contact">Contact</a>
+			<a class="nav-link" href="#about">Contact</a>
 			<a class="nav-link" href="https://scholar.google.com/citations?user=KWbcBucAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
 		</nav>
 	</header>
