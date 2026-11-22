@@ -92,20 +92,20 @@ text: Among recent advances in SISR, attention mechanisms are crucial for high p
               <a style="color: #c2c2c2e7;" href="https://scholar.google.com.hk/citations?hl=zh-CN&user=wcuqACgAAAAJ">Jingjing Ren</a><sup> 1  </sup>
             </span>
             <span class="author-block">
-              <a style="color: #c2c2c2e7;" href="https://scholar.google.com.hk/citations?user=0ua28KoAAAAJ">Sixiang Chen</a><sup> 2  </sup>
+              <a style="color: #c2c2c2e7;" href="https://scholar.google.com.hk/citations?user=EtljKSgAAAAJ">Sixiang Chen</a><sup> 2  </sup>
             </span>
             <p style="margin-bottom:0px;"></p>
             <span class="author-block">
-              <a style="color: #c2c2c2e7;" href="https://scholar.google.com.hk/citations?user=JPUwfAMAAAAJ">Tian Ye</a><sup> 2  </sup>
+              <a style="color: #c2c2c2e7;" href="https://scholar.google.com.hk/citations?user=1sGXZ-wAAAAJ">Tian Ye</a><sup> 2  </sup>
             </span>
             <span class="author-block">
-              <a style="color: #c2c2c2e7;" href="https://scholar.google.com.hk/citations?user=fs8HQxQAAAAJ">Renjing Pei</a><sup> 2  </sup>
+              <span style="color: #c2c2c2e7;">Renjing Pei</span><sup> 2  </sup>
             </span>
             <span class="author-block">
-              <a style="color: #c2c2c2e7;" href="https://scholar.google.com.hk/citations?user=fs8HQxQAAAAJ">Kaiwen Zhou</a><sup> 2  </sup>
+              <span style="color: #c2c2c2e7;">Kaiwen Zhou</span><sup> 2  </sup>
             </span>
             <span class="author-block">
-              <a style="color: #c2c2c2e7;" href="https://scholar.google.com.hk/citations?user=fs8HQxQAAAAJ">Fenglong Song</a><sup> 2  </sup>
+              <span style="color: #c2c2c2e7;">Fenglong Song</span><sup> 2  </sup>
             </span>
             <span class="author-block">
               <a style="color: #c2c2c2e7;" href="https://sites.google.com/site/indexlzhu/home">Lei Zhu</a><sup> 1,4  </sup>

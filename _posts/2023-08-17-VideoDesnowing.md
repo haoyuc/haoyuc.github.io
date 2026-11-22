@@ -365,7 +365,7 @@ International Conference on Computer Vision <strong>(ICCV)</strong>, 2023
                             <a href="https://openaccess.thecvf.com/content/ICCV2023/html/Chen_Snow_Removal_in_Video_A_New_Dataset_and_A_Novel_ICCV_2023_paper.html">
                             <!-- <a href="https://arxiv.org/abs/2112.05504"> -->
                             <img class="post-logo" src="../assets/img/paper.png" height="50px">
-                                <h5><strong>arXiv</strong></h5>
+                                <h5><strong>Paper</strong></h5>
                             </a>
                         </li>
                         <li>
@@ -389,7 +389,7 @@ International Conference on Computer Vision <strong>(ICCV)</strong>, 2023
                         <li>
                              <a href="https://openaccess.thecvf.com/content/ICCV2023/supplemental/Chen_Snow_Removal_in_ICCV_2023_supplemental.zip">
                             <img class="post-logo" src="../assets/img/paperclip.png" height="50px">
-                                <h5><strong>Supplementery</strong></h5>
+                                <h5><strong>Supplementary</strong></h5>
                             </a>
                         </li>
                     </ul>

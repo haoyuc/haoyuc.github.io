@@ -1,5 +1,7 @@
 ---
-layout: about 
+layout: about
+title: Haoyu Chen — Homepage
+lean_head: true
 ---
 
 <head>
@@ -7,7 +9,7 @@ layout: about
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Haoyu Chen — Homepage</title>
 	<meta name="description"
-		content="Haoyu Chen is a Ph.D. student at HKUST (Guangzhou) working on computer vision — low-level vision, image processing, multi-modal models, and generative models.">
+		content="Haoyu Chen is a researcher at Tongyi Lab, Alibaba, working on video generation for the WAN team. Ph.D. from HKUST (Guangzhou), with research in low-level vision, multi-modal models, and generative models.">
 
 	<link href="../assets/images/favicon-light.svg" rel="icon" media="(prefers-color-scheme: light)">
 	<link href="../assets/images/favicon-dark.svg" rel="icon" media="(prefers-color-scheme: dark)">
@@ -15,7 +17,7 @@ layout: about
 	<meta property="og:type" content="website">
 	<meta property="og:title" content="Haoyu Chen — Homepage">
 	<meta property="og:description"
-		content="Ph.D. student at HKUST (Guangzhou) working on computer vision, image restoration, and generative models.">
+		content="Researcher at Tongyi Lab, Alibaba (WAN video generation). Ph.D. from HKUST (Guangzhou).">
 
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -157,6 +159,24 @@ html.has-interaction-cursor.is-selecting-text button,
 html.has-interaction-cursor.is-selecting-text [role="button"],
 html.has-interaction-cursor.is-selecting-text [data-copy-value] {
 	cursor: auto;
+}
+
+/* Neutralise the AP theme's global .nav / footer rules that this page inherits
+   through the base layout. The layout footer only carries the analytics pixel,
+   so it stays in the DOM (the pixel still loads) but is visually removed. */
+.site-header .nav {
+	overflow: visible;
+	box-shadow: none;
+}
+
+body > footer {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
 }
 
 /* =========================================================================
@@ -436,18 +456,23 @@ html.has-interaction-cursor.is-selecting-text [data-copy-value] {
 
 .news-grid {
 	grid-template-columns: 1fr;
-	gap: 28px;
+	gap: 36px;
 }
 
+/* 1:2 split keeps the image roughly as tall as the copy block, so the date can
+   sit on the image's top edge and the talk note on its bottom edge. */
 .news-card {
 	display: grid;
-	grid-template-columns: minmax(160px, 240px) minmax(0, 1fr);
-	gap: 22px 24px;
-	align-items: center;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+	gap: 20px var(--col-gap);
+	align-items: stretch;
 }
 
 .news-card-copy {
 	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
 }
 
 .news-card .news-date {
@@ -455,11 +480,40 @@ html.has-interaction-cursor.is-selecting-text [data-copy-value] {
 }
 
 .news-card .expertise-name {
-	margin-top: 8px;
+	font-size: 20px;
+	line-height: 1.2;
+	letter-spacing: -0.03em;
 }
 
 .news-card .expertise-text {
+	margin-top: 12px;
+	max-width: 480px;
+	font-size: 15px;
+	line-height: 1.5;
+}
+
+/* Talk note is pinned to the image's bottom edge, set off by a hairline. */
+.news-card .news-talk {
+	width: 100%;
 	max-width: none;
+	margin-top: auto;
+	padding-top: 14px;
+	border-top: 1px solid var(--color-line);
+	font-size: 14px;
+	line-height: 1.45;
+}
+
+.news-card .expertise-text + .news-talk {
+	margin-top: auto;
+}
+
+.news-card .news-talk-link,
+.nowrap {
+	white-space: nowrap;
+}
+
+.news-card-copy:has(.news-talk) > .expertise-text:not(.news-talk) {
+	margin-bottom: 24px;
 }
 
 .expertise-media {
@@ -512,34 +566,46 @@ html.has-interaction-cursor.is-selecting-text [data-copy-value] {
 }
 
 .news-talk-label {
+	display: block;
+	margin-bottom: 6px;
+	font-family: var(--font-mono);
+	font-size: 11px;
 	font-weight: 400;
-	color: #FF0000;
-}
-
-.news-talk-label::after {
-	content: ": ";
+	line-height: 1.2;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
 	color: var(--color-muted);
 }
 
 .news-talk-link,
 .expertise-text a.news-talk-link,
 .news-detail-body a.news-talk-link {
-	color: inherit;
+	color: var(--color-ink);
 	text-decoration: none;
-	border-bottom: 1px solid rgba(0, 0, 0, 0.22);
+	background-image: linear-gradient(currentColor, currentColor);
+	background-repeat: no-repeat;
+	background-position: 0 100%;
+	background-size: 100% 1px;
+	transition: background-size 0.45s var(--ease-out-expo), color 0.24s ease;
 }
 
-.news-talk-link:hover {
-	color: var(--color-ink);
-	border-bottom-color: currentColor;
+.news-talk-link:hover,
+.news-talk-link:focus-visible {
+	background-size: 0% 1px;
+	background-position: 100% 100%;
 }
 
 .news-talk-yt {
 	display: inline-block;
-	width: 15px;
-	height: 15px;
-	margin-right: 5px;
+	width: 14px;
+	height: 14px;
+	margin-right: 6px;
 	vertical-align: -2px;
+	transition: transform 0.24s ease;
+}
+
+.news-talk-link:hover .news-talk-yt {
+	transform: scale(1.1);
 }
 
 .section--news .expertise-media {
@@ -556,42 +622,34 @@ html.has-interaction-cursor.is-selecting-text [data-copy-value] {
 }
 
 .news-date + .expertise-name {
-	margin-top: 10px;
+	margin-top: 14px;
 }
 
 /* =========================================================================
    Experience
    ========================================================================= */
+/* Four tracks on the same rhythm as News: tracks 1–2 sit under the news image,
+   tracks 3–4 under the news copy. */
 .experience-grid {
 	display: grid;
 	grid-template-columns: repeat(4, minmax(0, 1fr));
-	gap: clamp(18px, 3vw, 44px);
-	padding-block: 10px 4px;
+	gap: 32px var(--col-gap);
 }
 
 .experience-card {
 	position: relative;
 	min-width: 0;
 	display: grid;
-	justify-items: center;
-	text-align: center;
-	padding: 20px 10px 18px;
-	border-radius: 18px;
-	transition: background 0.28s ease, transform 0.42s var(--ease-out-expo);
-}
-
-.experience-card::before {
-	content: none;
-}
-
-.experience-card:hover {
-	transform: translateY(-4px);
+	justify-items: start;
+	text-align: left;
+	padding-top: 18px;
+	border-top: 1px solid var(--color-line);
 }
 
 .experience-logo {
-	width: 30px;
-	height: 30px;
-	margin-bottom: 8px;
+	width: 28px;
+	height: 28px;
+	margin-bottom: 28px;
 	border-radius: 7px;
 	transition: transform 0.58s var(--ease-out-expo), opacity 0.42s ease;
 }
@@ -604,14 +662,16 @@ html.has-interaction-cursor.is-selecting-text [data-copy-value] {
 }
 
 .experience-role {
-	margin-top: 7px;
+	margin-top: 6px;
 	font-size: 14px;
 	line-height: 1.25;
 	color: var(--color-muted);
 }
 
 .experience-year {
-	margin-top: 7px;
+	position: absolute;
+	top: 26px;
+	right: 0;
 	font-family: var(--font-mono);
 	font-size: 12px;
 	line-height: 1;
@@ -625,10 +685,6 @@ html.js .experience-card[data-reveal] {
 
 html.js .experience-card[data-reveal].is-revealed {
 	transform: translate3d(0, 0, 0);
-}
-
-html.js .experience-card[data-reveal].is-revealed:hover {
-	transform: translate3d(0, -4px, 0);
 }
 
 html.js .experience-card[data-reveal] .experience-logo,
@@ -721,7 +777,7 @@ html.js .experience-card[data-reveal].is-revealed .experience-year {
 
 .list-year {
 	flex: 0 0 auto;
-	min-width: 104px;
+	min-width: 150px;
 	white-space: nowrap;
 	text-align: right;
 	font-family: var(--font-mono);
@@ -734,8 +790,17 @@ html.js .experience-card[data-reveal].is-revealed .experience-year {
 	transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.list-link:hover .list-name {
+.list-link:hover .list-name,
+.pub-row:focus-visible .list-name {
 	transform: translateX(10px);
+}
+
+.pub-row:focus-visible .list-year {
+	color: var(--color-ink);
+}
+
+.pub-row:focus-visible {
+	box-shadow: inset 2px 0 0 var(--color-ink);
 }
 
 .list-link .list-year {
@@ -753,6 +818,14 @@ html.js .experience-card[data-reveal].is-revealed .experience-year {
 .pub-row {
 	cursor: pointer;
 	outline: none;
+}
+
+.pub-row .list-name {
+	flex: 1 1 0;
+}
+
+.pub-row .pub-swap {
+	min-width: 156px;
 }
 
 /* right cluster holds both the [Category] label and the links, stacked */
@@ -973,11 +1046,6 @@ html.js .experience-card[data-reveal].is-revealed .experience-year {
 	font-family: var(--font-mono);
 	font-size: 13px;
 	color: var(--color-muted);
-	transition: opacity 0.2s ease;
-}
-
-.view-all:hover {
-	opacity: 0.55;
 }
 
 .highlights-grid {
@@ -1023,13 +1091,6 @@ html.js .experience-card[data-reveal].is-revealed .experience-year {
 	isolation: isolate;
 }
 
-/* Promote the image to its own compositor layer only while interacting, so the
-   scale runs purely on the GPU without a first-hover layer-creation hitch. */
-.section--interests .work-card:hover .work-media img,
-.section--interests .work-card:focus-within .work-media img {
-	will-change: transform;
-}
-
 .section--interests .work-name {
 	margin-top: 14px;
 	font-size: 16px;
@@ -1051,6 +1112,7 @@ html.js .experience-card[data-reveal].is-revealed .experience-year {
 .site-footer {
 	padding-top: 80px;
 	padding-bottom: 32px;
+	text-align: left;
 }
 
 .footer-bottom {
@@ -1058,6 +1120,8 @@ html.js .experience-card[data-reveal].is-revealed .experience-year {
 	align-items: baseline;
 	justify-content: space-between;
 	gap: 24px;
+	padding-top: 16px;
+	border-top: 1px solid var(--color-line);
 }
 
 .footer-copy {
@@ -1074,6 +1138,7 @@ html.js .experience-card[data-reveal].is-revealed .experience-year {
 }
 
 .back-to-top {
+	justify-self: end;
 	font-family: var(--font-mono);
 	font-size: 13px;
 	color: var(--color-muted);
@@ -1166,11 +1231,6 @@ html.js .split-line > span {
 html.js .has-lines.is-revealed .split-line > span {
 	opacity: 1;
 	transform: none;
-}
-
-/* Interests: full colour at rest; a gentle push-in on hover. */
-.section--interests .work-card:hover .work-media img {
-	transform: scale(1.03) translateZ(0);
 }
 
 /* Lenis (smooth inertia scroll) — recommended baseline rules. */
@@ -1303,11 +1363,7 @@ html.no-anim .split-line > span {
 
 	.experience-grid {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 18px 16px;
-	}
-
-	.experience-card {
-		padding-inline: 6px;
+		gap: 28px var(--col-gap);
 	}
 
 	/* Lists: on narrow screens, the tag + venue wrap neatly under the title */
@@ -1321,8 +1377,17 @@ html.no-anim .split-line > span {
 		flex: 1 1 100%;
 	}
 
-	.list-meta {
+	.list-meta,
+	.pub-swap {
 		margin-left: 0;
+	}
+
+	.pub-row .pub-swap {
+		min-width: 0;
+	}
+
+	.pub-row .list-name {
+		flex: 1 1 100%;
 	}
 
 	.list-year {
@@ -1343,6 +1408,18 @@ html.no-anim .split-line > span {
 
 	.news-date {
 		margin-top: 14px;
+	}
+
+	.news-grid {
+		gap: 36px;
+	}
+
+	.news-card .expertise-name {
+		font-size: 19px;
+	}
+
+	.news-card .expertise-text {
+		font-size: 14px;
 	}
 }
 
@@ -1387,11 +1464,19 @@ html.no-anim .split-line > span {
 	}
 
 	.experience-grid {
-		gap: 14px 12px;
+		gap: 24px var(--col-gap);
 	}
 
 	.experience-card {
-		padding: 14px 6px 12px;
+		padding-top: 14px;
+	}
+
+	.experience-logo {
+		margin-bottom: 20px;
+	}
+
+	.experience-year {
+		top: 22px;
 	}
 
 	.experience-name {
@@ -1446,13 +1531,13 @@ html.news-detail-open body {
 		opacity 0.24s ease,
 		color 0.24s ease,
 		transform 0.36s var(--ease-out-expo);
-	will-change: transform;
 }
 
 .news-card .expertise-media {
 	position: relative;
 	isolation: isolate;
-	border-radius: 18px;
+	align-self: start;
+	border-radius: 14px;
 	transition:
 		opacity 0.24s ease,
 		transform 0.52s var(--ease-out-expo),
@@ -1506,11 +1591,6 @@ html.js .news-card[data-reveal].is-revealed:focus-visible {
 	content: none;
 }
 
-.news-card:hover .expertise-media,
-.news-card:focus-visible .expertise-media {
-	transform: translate3d(0, -2px, 0);
-}
-
 .news-card:hover .expertise-media::after,
 .news-card:focus-visible .expertise-media::after {
 	opacity: 1;
@@ -1523,27 +1603,28 @@ html.js .news-card[data-reveal].is-revealed:focus-visible {
 
 .news-card:hover .expertise-media img,
 .news-card:focus-visible .expertise-media img {
-	transform: scale(1.06);
+	transform: scale(1.035);
 }
 
 .news-card:hover .news-date,
-.news-card:focus-visible .news-date {
+.news-card:focus-visible .news-date,
+.news-card:hover .expertise-text:not(.news-talk),
+.news-card:focus-visible .expertise-text:not(.news-talk) {
 	color: var(--color-ink-soft);
-	transform: translateX(8px);
-	transition-delay: 0s;
 }
 
-.news-card:hover .expertise-name,
-.news-card:focus-visible .expertise-name {
-	transform: translateX(8px);
-	transition-delay: 0.02s;
+.news-card:has(.news-talk-link:hover) .expertise-media img {
+	transform: none;
 }
 
-.news-card:hover .expertise-text,
-.news-card:focus-visible .expertise-text {
-	color: var(--color-ink-soft);
-	transform: translateX(8px);
-	transition-delay: 0.04s;
+.news-card:has(.news-talk-link:hover) .expertise-media::after {
+	opacity: 0;
+	transform: translate3d(0, -8px, 0) scale(0.94);
+}
+
+.news-card:has(.news-talk-link:hover) .news-date,
+.news-card:has(.news-talk-link:hover) .expertise-text:not(.news-talk) {
+	color: var(--color-muted);
 }
 
 .news-card:focus-visible .expertise-media {
@@ -1564,18 +1645,21 @@ html.js .news-card[data-reveal].is-revealed:focus-visible {
 	overscroll-behavior: contain;
 }
 
+/* Sits inside the image's top-right corner rather than straddling its edge. */
 .news-detail-close {
 	position: absolute;
-	top: 18px;
-	right: 18px;
+	top: calc(var(--panel-pad, 18px) + 14px);
+	right: calc(var(--panel-pad, 18px) + 14px);
 	z-index: 2;
-	width: 38px;
-	height: 38px;
+	width: 36px;
+	height: 36px;
 	display: grid;
 	place-items: center;
-	border: 1px solid var(--color-line);
+	border: 1px solid rgba(255, 255, 255, 0.6);
 	border-radius: 999px;
 	background: rgba(255, 255, 255, 0.86);
+	backdrop-filter: blur(14px);
+	-webkit-backdrop-filter: blur(14px);
 	font-family: var(--font-mono);
 	font-size: 18px;
 	line-height: 1;
@@ -1600,6 +1684,14 @@ html.js .news-card[data-reveal].is-revealed:focus-visible {
 	width: 100%;
 	height: auto;
 	object-fit: contain;
+}
+
+.news-detail-kicker:empty {
+	display: none;
+}
+
+.news-detail-kicker:empty + .news-detail-date {
+	margin-top: 0;
 }
 
 .news-detail-kicker {
@@ -1701,9 +1793,10 @@ html.js .news-card[data-reveal].is-revealed:focus-visible {
 	}
 
 	.news-variant-04-floating-lens .news-detail-panel {
+		--panel-pad: 18px;
 		width: 100%;
 		max-height: calc(100dvh - 28px);
-		padding: 18px;
+		padding: var(--panel-pad);
 		border-radius: 18px;
 	}
 
@@ -1757,11 +1850,12 @@ html.js .news-card[data-reveal].is-revealed:focus-visible {
 }
 
 .news-variant-04-floating-lens .news-detail-panel {
+	--panel-pad: clamp(20px, 3vw, 34px);
 	position: relative;
 	width: min(860px, 100%);
 	max-height: min(780px, calc(100vh - 48px));
 	overflow: auto;
-	padding: clamp(20px, 3vw, 34px);
+	padding: var(--panel-pad);
 	background: rgba(255, 255, 255, 0.97);
 	border: 1px solid rgba(255, 255, 255, 0.5);
 	border-radius: 22px;
@@ -1860,9 +1954,9 @@ html.js .news-card[data-reveal].is-revealed:focus-visible {
 	<header class="site-header" id="top">
 		<nav class="nav">
 			<a class="nav-link" href="#about">About</a>
-			<a class="nav-link" href="#news">News<span class="nav-count">[1]</span></a>
-			<a class="nav-link" href="#publications">Publications<span class="nav-count">[10]</span></a>
+			<a class="nav-link" href="#news">News<span class="nav-count">[2]</span></a>
 			<a class="nav-link" href="#experience">Experience<span class="nav-count">[4]</span></a>
+			<a class="nav-link" href="#publications">Publications<span class="nav-count">[10]</span></a>
 			<a class="nav-link" href="#contact">Contact</a>
 			<a class="nav-link" href="https://scholar.google.com/citations?user=KWbcBucAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
 		</nav>
@@ -1872,7 +1966,7 @@ html.js .news-card[data-reveal].is-revealed:focus-visible {
 		<!-- ============================= HERO ============================= -->
 		<section class="hero">
 			<div class="hero-avatar" data-reveal data-reveal-fade>
-				<img src="../assets/images/image.png" alt="Haoyu Chen" width="220" height="220">
+				<img src="../assets/images/avatar.webp" alt="Haoyu Chen" width="400" height="393" fetchpriority="high">
 			</div>
 			<h1 class="hero-title" data-reveal data-reveal-fade>Haoyu Chen</h1>
 		</section>
@@ -1892,12 +1986,12 @@ html.js .news-card[data-reveal].is-revealed:focus-visible {
 			<div class="section-body">
 				<figure class="testimonial" data-reveal>
 					<figcaption class="testimonial-author">Haoyu Chen&nbsp;&nbsp;·&nbsp;&nbsp;[Researcher @ Tongyi Lab,
-						Alibaba&nbsp;&nbsp;·&nbsp;&nbsp;Ph.D. @ HKUST (GZ)]</figcaption>
+						Alibaba&nbsp;&nbsp;·&nbsp;&nbsp;Ph.D., HKUST (GZ)]</figcaption>
 					<blockquote class="testimonial-quote">
 						<p>I am currently with Tongyi Lab at Alibaba, where I work on the WAN video team, focusing on
 							video generation.</p>
-						<p>I am a Ph.D. candidate at the Hong Kong University of Science and Technology (Guangzhou),
-							advised by Prof. Lei Zhu and Prof. Ping Tan, and will be graduating in July 2026.</p>
+						<p>I received my Ph.D. from the Hong Kong University of Science and Technology (Guangzhou)
+							in July 2026, advised by Prof. Lei Zhu and Prof. Ping Tan.</p>
 					</blockquote>
 				</figure>
 			</div>
@@ -1912,12 +2006,12 @@ html.js .news-card[data-reveal].is-revealed:focus-visible {
 				<div class="expertise-grid news-grid">
 					<article class="expertise-card news-card" data-reveal data-news-card data-news-id="wan30" role="button" tabindex="0" aria-haspopup="dialog" aria-expanded="false" aria-label="Open news detail: WAN 3.0 is released!">
 						<div class="expertise-media">
-							<img src="../assets/images/news/wan3.png" alt="">
+							<img src="../assets/images/news/wan3.webp" alt="">
 						</div>
 						<div class="news-card-copy">
 							<p class="news-date">August 2026</p>
 							<h3 class="expertise-name">WAN 3.0 is released!</h3>
-							<p class="expertise-text">I was one of the core contributors to the model’s post-training.</p>
+							<p class="expertise-text">I was one of the core contributors to the model’s <span class="nowrap">post-training</span>.</p>
 							<p class="expertise-text news-talk"><span class="news-talk-label">Invited Talk</span>Represented the Wan team at the <a class="news-talk-link" href="https://www.youtube.com/watch?v=ZNs_JhvlatY" target="_blank" rel="noopener"><svg class="news-talk-yt" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186 31.59 31.59 0 0 0 0 12a31.59 31.59 0 0 0 .502 5.814 3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136A31.59 31.59 0 0 0 24 12a31.59 31.59 0 0 0-.502-5.814z"/><path fill="#fff" d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>Wan 3.0 Global Launch Live Session</a>.</p>
 						</div>
 					</article>
@@ -1928,7 +2022,7 @@ html.js .news-card[data-reveal].is-revealed:focus-visible {
 						<div class="news-card-copy">
 							<p class="news-date">April 2026</p>
 							<h3 class="expertise-name">WAN 2.7 is released!</h3>
-							<p class="expertise-text">I was one of the core contributors to the model’s post-training.</p>
+							<p class="expertise-text">I was one of the core contributors to the model’s <span class="nowrap">post-training</span>.</p>
 						</div>
 					</article>
 				</div>
@@ -1949,19 +2043,19 @@ html.js .news-card[data-reveal].is-revealed:focus-visible {
 						<p class="experience-year">2026</p>
 					</li>
 					<li class="experience-card" data-reveal>
-						<img class="company-logo experience-logo" src="../assets/images/logo/adobe.png" alt="Adobe logo" loading="lazy">
+						<img class="company-logo experience-logo" src="../assets/images/logo/adobe.webp" alt="Adobe logo" loading="lazy">
 						<h3 class="experience-name">Adobe</h3>
 						<p class="experience-role">[Research Intern]</p>
 						<p class="experience-year">2025</p>
 					</li>
 					<li class="experience-card" data-reveal>
-						<img class="company-logo experience-logo" src="../assets/images/logo/xiaobing.png" alt="Xiaobing.AI logo" loading="lazy">
+						<img class="company-logo experience-logo" src="../assets/images/logo/xiaobing.webp" alt="Xiaobing.AI logo" loading="lazy">
 						<h3 class="experience-name">Xiaobing.AI</h3>
 						<p class="experience-role">[Research Intern]</p>
 						<p class="experience-year">2021</p>
 					</li>
 					<li class="experience-card" data-reveal>
-						<img class="company-logo experience-logo" src="../assets/images/logo/aws.png" alt="AWS logo" loading="lazy">
+						<img class="company-logo experience-logo" src="../assets/images/logo/aws.webp" alt="AWS logo" loading="lazy">
 						<h3 class="experience-name">AWS</h3>
 						<p class="experience-role">[Research Intern]</p>
 						<p class="experience-year">2020</p>
@@ -1979,7 +2073,7 @@ html.js .news-card[data-reveal].is-revealed:focus-visible {
 			<div class="section-body">
 				<ul class="list">
 					<li class="list-row" data-reveal>
-						<div class="list-link pub-row" data-paper data-img="../assets/images/papers/unified.jpg" tabindex="0" role="button" aria-label="Preview: How Long Can Unified Multimodal Models Generate Images Reliably?">
+						<div class="list-link pub-row" data-paper data-img="../assets/images/papers/unified.webp" tabindex="0" role="button" aria-label="Preview: How Long Can Unified Multimodal Models Generate Images Reliably?">
 							<span class="list-name">How Long Can Unified Multimodal Models Generate Images
 								Reliably? Taming Long-Horizon Interleaved Image Generation via Context
 								Curation</span>
@@ -1993,7 +2087,7 @@ html.js .news-card[data-reveal].is-revealed:focus-visible {
 						</div>
 					</li>
 					<li class="list-row" data-reveal>
-						<div class="list-link pub-row" data-paper data-img="../assets/images/papers/posta.jpg" tabindex="0" role="button" aria-label="Preview: POSTA">
+						<div class="list-link pub-row" data-paper data-img="../assets/images/papers/posta.webp" tabindex="0" role="button" aria-label="Preview: POSTA">
 							<span class="list-name">POSTA: A Go-to Framework for Customized Artistic Poster
 								Generation</span>
 							<span class="pub-swap has-links">
@@ -2007,7 +2101,7 @@ html.js .news-card[data-reveal].is-revealed:focus-visible {
 						</div>
 					</li>
 					<li class="list-row" data-reveal>
-						<div class="list-link pub-row" data-paper data-img="../assets/images/papers/JarvisIR.png" tabindex="0" role="button" aria-label="Preview: JarvisIR">
+						<div class="list-link pub-row" data-paper data-img="../assets/images/papers/JarvisIR.webp" tabindex="0" role="button" aria-label="Preview: JarvisIR">
 							<span class="list-name">JarvisIR: Elevating Autonomous Driving Perception with Intelligent
 								Image Restoration</span>
 							<span class="pub-swap has-links">
@@ -2048,7 +2142,7 @@ html.js .news-card[data-reveal].is-revealed:focus-visible {
 						</div>
 					</li>
 					<li class="list-row" data-reveal>
-						<div class="list-link pub-row" data-paper data-img="../assets/images/papers/lway.png" tabindex="0" role="button" aria-label="Preview: Low-Res Leads the Way">
+						<div class="list-link pub-row" data-paper data-img="../assets/images/papers/lway.webp" tabindex="0" role="button" aria-label="Preview: Low-Res Leads the Way">
 							<span class="list-name">Low-Res Leads the Way: Improving Generalization for
 								Super-Resolution</span>
 							<span class="pub-swap has-links">
@@ -2075,10 +2169,10 @@ html.js .news-card[data-reveal].is-revealed:focus-visible {
 						</div>
 					</li>
 					<li class="list-row" data-reveal>
-						<div class="list-link pub-row" data-paper data-img="../assets/images/papers/desnow.gif" tabindex="0" role="button" aria-label="Preview: Snow Removal in Video">
+						<div class="list-link pub-row" data-paper data-img="../assets/images/papers/desnow.webp" tabindex="0" role="button" aria-label="Preview: Snow Removal in Video">
 							<span class="list-name">Snow Removal in Video: A New Dataset and A Novel Method</span>
 							<span class="pub-swap has-links">
-								<span class="list-meta">[Adverse Weather]</span>
+								<span class="list-meta">[Video Processing]</span>
 								<span class="pub-links">
 									<a class="pub-link" href="https://haoyuchen.com/VideoDesnowing" target="_blank" rel="noopener">Homepage</a>
 									<a class="pub-link" href="https://openaccess.thecvf.com/content/ICCV2023/papers/Chen_Snow_Removal_in_Video_A_New_Dataset_and_A_Novel_ICCV_2023_paper.pdf" target="_blank" rel="noopener">PDF</a>
@@ -2088,11 +2182,11 @@ html.js .news-card[data-reveal].is-revealed:focus-visible {
 						</div>
 					</li>
 					<li class="list-row" data-reveal>
-						<div class="list-link pub-row" data-paper data-img="../assets/images/papers/desnow2.gif" tabindex="0" role="button" aria-label="Preview: Density-Aware Video Desnowing">
+						<div class="list-link pub-row" data-paper data-img="../assets/images/papers/desnow.webp" tabindex="0" role="button" aria-label="Preview: Density-Aware Video Desnowing">
 							<span class="list-name">Density-Aware Video Desnowing with Robust Alignment on a
 								Large-Scale Dataset</span>
 							<span class="pub-swap">
-								<span class="list-meta">[Adverse Weather]</span>
+								<span class="list-meta">[Video Processing]</span>
 							</span>
 							<span class="list-year">TMM 2026</span>
 						</div>
@@ -2123,7 +2217,7 @@ html.js .news-card[data-reveal].is-revealed:focus-visible {
 			<div class="highlights-grid interests-grid">
 				<div class="work-card" data-reveal>
 					<div class="work-media">
-						<img src="../assets/images/interests/tennis.jpg" alt="Tennis" loading="lazy">
+						<img src="../assets/images/interests/tennis.webp" alt="Tennis" width="800" height="1067" loading="lazy" decoding="async">
 					</div>
 					<div class="work-info">
 						<h3 class="work-name">Tennis</h3>
@@ -2131,7 +2225,7 @@ html.js .news-card[data-reveal].is-revealed:focus-visible {
 				</div>
 				<div class="work-card" data-reveal>
 					<div class="work-media">
-						<img src="../assets/images/interests/diving.png" alt="Diving" loading="lazy">
+						<img src="../assets/images/interests/diving.webp" alt="Diving" width="512" height="280" loading="lazy" decoding="async">
 					</div>
 					<div class="work-info">
 						<h3 class="work-name">Diving</h3>
@@ -2139,7 +2233,7 @@ html.js .news-card[data-reveal].is-revealed:focus-visible {
 				</div>
 				<div class="work-card" data-reveal>
 					<div class="work-media">
-						<img src="../assets/images/interests/photography.jpg" alt="Photography" loading="lazy">
+						<img src="../assets/images/interests/photography.webp" alt="Photography" width="900" height="600" loading="lazy" decoding="async">
 					</div>
 					<div class="work-info">
 						<h3 class="work-name">Photography</h3>
@@ -2147,7 +2241,7 @@ html.js .news-card[data-reveal].is-revealed:focus-visible {
 				</div>
 				<div class="work-card" data-reveal>
 					<div class="work-media">
-						<img src="../assets/images/interests/outdoor.png" alt="Outdoor" loading="lazy">
+						<img src="../assets/images/interests/outdoor.webp" alt="Outdoor" width="800" height="1070" loading="lazy" decoding="async">
 					</div>
 					<div class="work-info">
 						<h3 class="work-name">Outdoor</h3>
@@ -2160,7 +2254,7 @@ html.js .news-card[data-reveal].is-revealed:focus-visible {
 	<!-- ============================= FOOTER ============================= -->
 	<footer class="site-footer" id="contact">
 		<div class="footer-bottom">
-			<p class="footer-copy">© 2025 Haoyu Chen. All rights reserved.</p>
+			<p class="footer-copy">© {{ site.time | date: '%Y' }} Haoyu Chen</p>
 			<a class="back-to-top" href="#top">Back to Top ↑</a>
 		</div>
 	</footer>
@@ -2318,7 +2412,7 @@ html.js .news-card[data-reveal].is-revealed:focus-visible {
 	   ---------------------------------------------------------------------- */
 	function splitLines(el) {
 		if (el.dataset.lineText === undefined) {
-			el.dataset.lineText = (el.textContent || '').replace(/\s+/g, ' ').trim();
+			el.dataset.lineText = (el.textContent || '').replace(/[ \t\n\r\f]+/g, ' ').trim();
 		}
 		const text = el.dataset.lineText;
 		if (!text) return;
@@ -2563,7 +2657,7 @@ html.js .news-card[data-reveal].is-revealed:focus-visible {
 			kicker: '',
 			date: 'August 2026',
 			title: 'WAN 3.0 is released!',
-			image: '../assets/images/news/wan3.png',
+			image: '../assets/images/news/wan3.webp',
 			summary: 'WAN 3.0, our next-generation video generation model from Tongyi Lab, is now released.',
 			body: [
 				'I was one of the core contributors to the model\u2019s post-training.',
@@ -2745,10 +2839,15 @@ html.js .news-card[data-reveal].is-revealed:focus-visible {
 
 	const lens = document.querySelector('[data-pub-lens]');
 	const lensImg = lens ? lens.querySelector('[data-pub-lens-img]') : null;
+	const brokenSrcs = new Set();
 	if (lensImg) {
 		lensImg.style.visibility = 'hidden';
 		lensImg.addEventListener('load', () => { lensImg.style.visibility = 'visible'; });
-		lensImg.addEventListener('error', () => { lensImg.style.visibility = 'hidden'; });
+		lensImg.addEventListener('error', () => {
+			lensImg.style.visibility = 'hidden';
+			brokenSrcs.add(lensImg.getAttribute('src'));
+			hideLens();
+		});
 	}
 
 	let tx = 0, ty = 0, cx = 0, cy = 0, active = false, raf = null;
@@ -2765,7 +2864,11 @@ html.js .news-card[data-reveal].is-revealed:focus-visible {
 	const anyOpen = () => document.querySelector('.list-row[data-open]');
 	function showLens(src) {
 		if (!lens) return;
-		if (src && lensImg && lensImg.getAttribute('src') !== src) lensImg.setAttribute('src', src);
+		if (!src || brokenSrcs.has(src)) { hideLens(); return; }
+		if (lensImg && lensImg.getAttribute('src') !== src) {
+			lensImg.setAttribute('src', src);
+			if (!lensImg.complete) lensImg.style.visibility = 'hidden';
+		}
 		active = true;
 		lens.classList.add('show');
 		if (!raf) loop();
@@ -2802,6 +2905,7 @@ html.js .news-card[data-reveal].is-revealed:focus-visible {
 			img.loading = 'lazy';
 			img.decoding = 'async';
 			img.alt = '';
+			img.addEventListener('error', () => media.remove());
 			img.src = src;
 			media.appendChild(img);
 			inner.appendChild(media);

@@ -6,13 +6,20 @@
 
   <!-- CSS -->
   <link rel="stylesheet" href="{{ "/assets/css/main.css" | relative_url }}">
+  {% unless page.lean_head %}
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Libre+Baskerville:400,400i,700">
   
   <!-- Font Awesome -->
   <link rel="stylesheet" type="text/css" href="{{ site.baseurl }}/assets/css/fontawesome-all.min.css">
+  {% endunless %}
 
   <!-- Favicon -->
+  {% if page.lean_head %}
+  <link rel="icon" href="{{ "/assets/images/favicon-light.svg" | relative_url }}" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="{{ "/assets/images/favicon-dark.svg" | relative_url }}" media="(prefers-color-scheme: dark)">
+  {% else %}
   <link rel="icon" type="image/png" sizes="16x16" href="{{ "/assets/favicon.ico" | relative_url }}">
+  {% endif %}
 
   <!-- Google Analytics -->
   {% if site.google_analytics %}
