@@ -499,8 +499,7 @@ body > footer {
 /* Same voice as .section-desc (Publications), so the head reads as
    title → description rather than two competing headings. */
 .industry-intro {
-	max-width: 640px;
-	margin-top: 16px;
+	margin-top: 14px;
 	font-size: 16px;
 	line-height: 1.5;
 	color: var(--color-muted);
@@ -508,7 +507,7 @@ body > footer {
 }
 
 .industry-talk {
-	margin-top: 12px;
+	margin-top: 8px;
 	font-size: 14px;
 	line-height: 1.45;
 	color: var(--color-muted);
@@ -516,7 +515,7 @@ body > footer {
 
 .industry-talk .news-talk-label {
 	display: inline-block;
-	margin: 0 12px 0 0;
+	margin: 0 10px 0 0;
 }
 
 .industry-talk .news-talk-link {
@@ -554,8 +553,18 @@ body > footer {
 	transition: transform 0.8s var(--ease-out-expo);
 }
 
-.industry-date {
+/* Name and date share one line, like the year in Experience cards. */
+.industry-meta {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 16px;
+	width: 100%;
 	margin-top: 16px;
+}
+
+.industry-date {
+	flex: none;
 	font-family: var(--font-mono);
 	font-size: 12px;
 	line-height: 1.2;
@@ -564,7 +573,6 @@ body > footer {
 }
 
 .industry-name {
-	margin-top: 10px;
 	font-size: 18px;
 	font-weight: 400;
 	line-height: 1.2;
@@ -572,8 +580,7 @@ body > footer {
 }
 
 .industry-text {
-	margin-top: 8px;
-	max-width: 320px;
+	margin-top: 6px;
 	font-size: 14px;
 	line-height: 1.45;
 	color: var(--color-muted);
@@ -601,6 +608,10 @@ body > footer {
 		margin-top: 12px;
 	}
 
+	.industry-talk {
+		margin-top: 14px;
+	}
+
 	.industry-talk .news-talk-label {
 		display: block;
 		margin-bottom: 6px;
@@ -611,7 +622,7 @@ body > footer {
 		row-gap: 32px;
 	}
 
-	.industry-date {
+	.industry-meta {
 		margin-top: 14px;
 	}
 }
@@ -1540,33 +1551,39 @@ html.no-anim .split-line > span {
 		<section class="section section--highlights section--industry" id="industry">
 			<div class="industry-head">
 				<h2 class="section-title">Industry Work<span class="count">[3]</span></h2>
-				<p class="industry-intro">I am a core contributor to the post-training of Alibaba’s video generation models, from&nbsp;Wan&nbsp;2.7 and Wan&nbsp;3.0 to the latest HappyWan.</p>
-				<p class="industry-talk"><span class="news-talk-label">Invited Talk</span>Presented Wan 3.0 on behalf of the Wan team at its <a class="news-talk-link" href="https://www.youtube.com/watch?v=ZNs_JhvlatY" target="_blank" rel="noopener"><svg class="news-talk-yt" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186 31.59 31.59 0 0 0 0 12a31.59 31.59 0 0 0 .502 5.814 3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136A31.59 31.59 0 0 0 24 12a31.59 31.59 0 0 0-.502-5.814z"/><path fill="#fff" d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>global launch livestream</a>.</p>
+				<p class="industry-intro">Core contributor to post-training of Alibaba’s video generation models.</p>
+				<p class="industry-talk"><span class="news-talk-label">Invited Talk</span>Presented Wan&nbsp;3.0 on behalf of the Wan team at its <a class="news-talk-link" href="https://www.youtube.com/watch?v=ZNs_JhvlatY" target="_blank" rel="noopener"><svg class="news-talk-yt" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186 31.59 31.59 0 0 0 0 12a31.59 31.59 0 0 0 .502 5.814 3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136A31.59 31.59 0 0 0 24 12a31.59 31.59 0 0 0-.502-5.814z"/><path fill="#fff" d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>global launch livestream</a>.</p>
 			</div>
 			<div class="industry-grid">
 				<article class="industry-card" data-reveal>
 					<div class="industry-media">
 						<img src="../assets/images/news/happywan.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">
 					</div>
-					<p class="industry-date">December 2026</p>
-					<h3 class="industry-name">HappyWan</h3>
-					<p class="industry-text">45-second videos in a single pass, guided by up to 70 omni-modal references.</p>
+					<div class="industry-meta">
+						<h3 class="industry-name">HappyWan</h3>
+						<p class="industry-date">December 2026</p>
+					</div>
+					<p class="industry-text">45-second videos in one pass, with up to 70 references.</p>
 				</article>
 				<article class="industry-card" data-reveal>
 					<div class="industry-media">
 						<img src="../assets/images/news/wan3.webp" alt="" loading="lazy" decoding="async">
 					</div>
-					<p class="industry-date">August 2026</p>
-					<h3 class="industry-name">Wan 3.0</h3>
-					<p class="industry-text">Native 30-second storytelling with omni-modal references and synchronized audio.</p>
+					<div class="industry-meta">
+						<h3 class="industry-name">Wan 3.0</h3>
+						<p class="industry-date">August 2026</p>
+					</div>
+					<p class="industry-text">Native 30-second storytelling with synchronized audio.</p>
 				</article>
 				<article class="industry-card" data-reveal>
 					<div class="industry-media">
 						<img src="../assets/images/news/wan27.avif" alt="" loading="lazy" decoding="async">
 					</div>
-					<p class="industry-date">April 2026</p>
-					<h3 class="industry-name">Wan 2.7</h3>
-					<p class="industry-text">A full-stack creative toolkit with upgraded visual quality and realism.</p>
+					<div class="industry-meta">
+						<h3 class="industry-name">Wan 2.7</h3>
+						<p class="industry-date">April 2026</p>
+					</div>
+					<p class="industry-text">A full-stack creative toolkit for video generation.</p>
 				</article>
 			</div>
 		</section>
