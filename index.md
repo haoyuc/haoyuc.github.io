@@ -1954,7 +1954,7 @@ html.js .news-card[data-reveal].is-revealed:focus-visible {
 	<header class="site-header" id="top">
 		<nav class="nav">
 			<a class="nav-link" href="#about">About</a>
-			<a class="nav-link" href="#news">News<span class="nav-count">[2]</span></a>
+			<a class="nav-link" href="#news">News<span class="nav-count">[3]</span></a>
 			<a class="nav-link" href="#experience">Experience<span class="nav-count">[4]</span></a>
 			<a class="nav-link" href="#publications">Publications<span class="nav-count">[10]</span></a>
 			<a class="nav-link" href="#about">Contact</a>
@@ -2000,10 +2000,20 @@ html.js .news-card[data-reveal].is-revealed:focus-visible {
 		<!-- ============================= NEWS ============================= -->
 		<section class="section section--news" id="news">
 			<div class="section-aside">
-				<h2 class="section-title">News<span class="count">[2]</span></h2>
+				<h2 class="section-title">News<span class="count">[3]</span></h2>
 			</div>
 			<div class="section-body">
 				<div class="expertise-grid news-grid">
+					<article class="expertise-card news-card" data-reveal data-news-card data-news-id="happywan" role="button" tabindex="0" aria-haspopup="dialog" aria-expanded="false" aria-label="Open news detail: HappyWan is released!">
+						<div class="expertise-media">
+							<img src="../assets/images/news/happywan.webp" alt="" width="1600" height="900" decoding="async">
+						</div>
+						<div class="news-card-copy">
+							<p class="news-date">December 2026</p>
+							<h3 class="expertise-name">HappyWan is released!</h3>
+							<p class="expertise-text">I was one of the core contributors to the model’s <span class="nowrap">post-training</span>.</p>
+						</div>
+					</article>
 					<article class="expertise-card news-card" data-reveal data-news-card data-news-id="wan30" role="button" tabindex="0" aria-haspopup="dialog" aria-expanded="false" aria-label="Open news detail: WAN 3.0 is released!">
 						<div class="expertise-media">
 							<img src="../assets/images/news/wan3.webp" alt="">
@@ -2653,6 +2663,18 @@ html.js .news-card[data-reveal].is-revealed:focus-visible {
 	   News detail experiments
 	   ---------------------------------------------------------------------- */
 	const NEWS_DETAILS = {
+		happywan: {
+			kicker: '',
+			date: 'December 2026',
+			title: 'HappyWan is released!',
+			image: '../assets/images/news/happywan.webp',
+			summary: 'HappyWan, Alibaba\u2019s next-generation video generation model, is now released.',
+			body: [
+				'I was one of the core contributors to the model\u2019s post-training.',
+				'HappyWan generates complete 45-second videos in a single pass, guided by up to 70 omni-modal references, with precise editing and support for dozens of languages. Try it at <a class="news-talk-link" href="https://www.happywan.com/" target="_blank" rel="noopener">happywan.com</a>.'
+			],
+			tags: []
+		},
 		wan30: {
 			kicker: '',
 			date: 'August 2026',
