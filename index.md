@@ -446,125 +446,8 @@ body > footer {
 }
 
 /* =========================================================================
-   Expertise
+   Talk links
    ========================================================================= */
-.expertise-grid {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	gap: var(--col-gap);
-}
-
-.news-grid {
-	grid-template-columns: 1fr;
-	gap: 36px;
-}
-
-/* 1:2 split keeps the image roughly as tall as the copy block, so the date can
-   sit on the image's top edge and the talk note on its bottom edge. */
-.news-card {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-	gap: 20px var(--col-gap);
-	align-items: stretch;
-}
-
-.news-card-copy {
-	min-width: 0;
-	display: flex;
-	flex-direction: column;
-	align-items: flex-start;
-}
-
-.news-card .news-date {
-	margin-top: 0;
-}
-
-.news-card .expertise-name {
-	font-size: 20px;
-	line-height: 1.2;
-	letter-spacing: -0.03em;
-}
-
-.news-card .expertise-text {
-	margin-top: 12px;
-	max-width: 480px;
-	font-size: 15px;
-	line-height: 1.5;
-}
-
-/* Talk note is pinned to the image's bottom edge, set off by a hairline. */
-.news-card .news-talk {
-	width: 100%;
-	max-width: none;
-	margin-top: auto;
-	padding-top: 14px;
-	border-top: 1px solid var(--color-line);
-	font-size: 14px;
-	line-height: 1.45;
-}
-
-.news-card .expertise-text + .news-talk {
-	margin-top: auto;
-}
-
-.news-card .news-talk-link,
-.nowrap {
-	white-space: nowrap;
-}
-
-.news-card-copy:has(.news-talk) > .expertise-text:not(.news-talk) {
-	margin-bottom: 24px;
-}
-
-.expertise-media {
-	width: 100%;
-	aspect-ratio: 16 / 10;
-	background: var(--color-line-soft);
-	overflow: hidden;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-}
-
-.expertise-media img {
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
-	transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.expertise-card:hover .expertise-media img {
-	transform: scale(1.03);
-}
-
-.expertise-name {
-	margin-top: 20px;
-	font-size: 18px;
-	font-weight: 400;
-}
-
-.expertise-text {
-	margin-top: 12px;
-	font-size: 14px;
-	line-height: 1.4;
-	color: var(--color-muted);
-	max-width: 320px;
-}
-
-.expertise-text + .expertise-text {
-	margin-top: 8px;
-}
-
-.expertise-text a:not(.news-talk-link) {
-	color: inherit;
-	text-decoration: underline;
-	text-underline-offset: 2px;
-}
-
-.expertise-text a:hover {
-	color: var(--color-ink);
-}
-
 .news-talk-label {
 	display: block;
 	margin-bottom: 6px;
@@ -577,9 +460,7 @@ body > footer {
 	color: var(--color-muted);
 }
 
-.news-talk-link,
-.expertise-text a.news-talk-link,
-.news-detail-body a.news-talk-link {
+.news-talk-link {
 	color: var(--color-ink);
 	text-decoration: none;
 	background-image: linear-gradient(currentColor, currentColor);
@@ -608,28 +489,136 @@ body > footer {
 	transform: scale(1.1);
 }
 
-.section--news .expertise-media {
-	aspect-ratio: 16 / 9;
+/* =========================================================================
+   Industry Work
+   ========================================================================= */
+.industry-head {
+	margin-bottom: 32px;
 }
 
-.news-date {
-	margin-top: 18px;
-	font-family: var(--font-mono);
-	font-size: 12px;
-	line-height: 1.2;
-	letter-spacing: 0;
+/* Same voice as .section-desc (Publications), so the head reads as
+   title → description rather than two competing headings. */
+.industry-intro {
+	max-width: 640px;
+	margin-top: 16px;
+	font-size: 16px;
+	line-height: 1.5;
+	color: var(--color-muted);
+	text-wrap: pretty;
+}
+
+.industry-talk {
+	margin-top: 12px;
+	font-size: 14px;
+	line-height: 1.45;
 	color: var(--color-muted);
 }
 
-.news-date + .expertise-name {
-	margin-top: 14px;
+.industry-talk .news-talk-label {
+	display: inline-block;
+	margin: 0 12px 0 0;
+}
+
+.industry-talk .news-talk-link {
+	white-space: nowrap;
+}
+
+/* Full-bleed like Interests; three tracks match the page's section columns. */
+.industry-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 40px var(--col-gap);
+}
+
+.industry-card {
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+}
+
+.industry-media {
+	position: relative;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	overflow: hidden;
+	border-radius: 14px;
+	background: var(--color-line-soft);
+	isolation: isolate;
+}
+
+.industry-media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 0.8s var(--ease-out-expo);
+}
+
+.industry-date {
+	margin-top: 16px;
+	font-family: var(--font-mono);
+	font-size: 12px;
+	line-height: 1.2;
+	color: var(--color-muted);
+	transition: color 0.3s ease;
+}
+
+.industry-name {
+	margin-top: 10px;
+	font-size: 18px;
+	font-weight: 400;
+	line-height: 1.2;
+	letter-spacing: -0.025em;
+}
+
+.industry-text {
+	margin-top: 8px;
+	max-width: 320px;
+	font-size: 14px;
+	line-height: 1.45;
+	color: var(--color-muted);
+	transition: color 0.3s ease;
+}
+
+.industry-card:hover .industry-media img {
+	transform: scale(1.035);
+}
+
+.industry-card:hover .industry-text {
+	color: var(--color-ink);
+}
+
+.industry-card:hover .industry-date {
+	color: var(--color-ink-soft);
+}
+
+@media (max-width: 639.98px) {
+	.industry-head {
+		margin-bottom: 24px;
+	}
+
+	.industry-intro {
+		margin-top: 12px;
+	}
+
+	.industry-talk .news-talk-label {
+		display: block;
+		margin-bottom: 6px;
+	}
+
+	.industry-grid {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 32px;
+	}
+
+	.industry-date {
+		margin-top: 14px;
+	}
 }
 
 /* =========================================================================
    Experience
    ========================================================================= */
-/* Four tracks on the same rhythm as News: tracks 1–2 sit under the news image,
-   tracks 3–4 under the news copy. */
 .experience-grid {
 	display: grid;
 	grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1286,6 +1275,20 @@ html.no-anim .split-line > span {
 	}
 }
 
+/* Publications stacks earlier than other sections: beside the aside, titles
+   would drop to a ~260px column and wrap to four or five lines. */
+@media (max-width: 1099.98px) {
+	.section--journal {
+		grid-template-columns: 1fr;
+		gap: 20px;
+	}
+
+	.section--journal .section-aside,
+	.section--journal .section-body {
+		grid-column: 1 / -1;
+	}
+}
+
 @media (max-width: 809.98px) {
 	:root {
 		--page-pad: 20px;
@@ -1352,7 +1355,6 @@ html.no-anim .split-line > span {
 		padding: 14px 0;
 	}
 
-	.expertise-grid,
 	.highlights-grid {
 		grid-template-columns: 1fr;
 	}
@@ -1404,22 +1406,6 @@ html.no-anim .split-line > span {
 
 	.section--highlights {
 		padding-top: 20px;
-	}
-
-	.news-date {
-		margin-top: 14px;
-	}
-
-	.news-grid {
-		gap: 36px;
-	}
-
-	.news-card .expertise-name {
-		font-size: 19px;
-	}
-
-	.news-card .expertise-text {
-		font-size: 14px;
 	}
 }
 
@@ -1492,455 +1478,8 @@ html.no-anim .split-line > span {
 		padding-block: 16px;
 	}
 
-	.news-card {
-		grid-template-columns: 1fr;
-		align-items: start;
-		gap: 14px;
-	}
-
-	.news-card .news-date {
-		margin-top: 2px;
-	}
 }
 
-
-/* =========================================================================
-   News detail experiments
-   ========================================================================= */
-html.news-detail-open,
-html.news-detail-open body {
-	overscroll-behavior: none;
-}
-
-.news-card {
-	position: relative;
-	cursor: pointer;
-	outline: none;
-	isolation: isolate;
-}
-
-.news-card::before {
-	content: none;
-}
-
-.news-card .expertise-media,
-.news-card .expertise-name,
-.news-card .expertise-text,
-.news-card .news-date {
-	transition:
-		opacity 0.24s ease,
-		color 0.24s ease,
-		transform 0.36s var(--ease-out-expo);
-}
-
-.news-card .expertise-media {
-	position: relative;
-	isolation: isolate;
-	align-self: start;
-	border-radius: 14px;
-	transition:
-		opacity 0.24s ease,
-		transform 0.52s var(--ease-out-expo),
-		box-shadow 0.52s var(--ease-out-expo);
-}
-
-.news-card .expertise-media::before {
-	content: none;
-}
-
-.news-card .expertise-media::after {
-	content: "Open";
-	position: absolute;
-	right: 14px;
-	top: 14px;
-	z-index: 2;
-	display: inline-flex;
-	align-items: center;
-	min-height: 30px;
-	padding: 0 12px;
-	border: 1px solid rgba(255, 255, 255, 0.58);
-	border-radius: 999px;
-	background: rgba(255, 255, 255, 0.84);
-	backdrop-filter: blur(14px);
-	-webkit-backdrop-filter: blur(14px);
-	font-family: var(--font-mono);
-	font-size: 10px;
-	letter-spacing: 0.04em;
-	text-transform: uppercase;
-	color: var(--color-ink);
-	opacity: 0;
-	transform: translate3d(0, -8px, 0) scale(0.94);
-	transition:
-		opacity 0.28s ease,
-		transform 0.48s var(--ease-out-expo);
-	pointer-events: none;
-}
-
-.news-card:hover,
-.news-card:focus-visible {
-	transform: none;
-}
-
-html.js .news-card[data-reveal].is-revealed:hover,
-html.js .news-card[data-reveal].is-revealed:focus-visible {
-	transform: none;
-}
-
-.news-card:hover::before,
-.news-card:focus-visible::before {
-	content: none;
-}
-
-.news-card:hover .expertise-media::after,
-.news-card:focus-visible .expertise-media::after {
-	opacity: 1;
-}
-
-.news-card:hover .expertise-media::after,
-.news-card:focus-visible .expertise-media::after {
-	transform: translate3d(0, 0, 0) scale(1);
-}
-
-.news-card:hover .expertise-media img,
-.news-card:focus-visible .expertise-media img {
-	transform: scale(1.035);
-}
-
-.news-card:hover .news-date,
-.news-card:focus-visible .news-date,
-.news-card:hover .expertise-text:not(.news-talk),
-.news-card:focus-visible .expertise-text:not(.news-talk) {
-	color: var(--color-ink-soft);
-}
-
-.news-card:has(.news-talk-link:hover) .expertise-media img {
-	transform: none;
-}
-
-.news-card:has(.news-talk-link:hover) .expertise-media::after {
-	opacity: 0;
-	transform: translate3d(0, -8px, 0) scale(0.94);
-}
-
-.news-card:has(.news-talk-link:hover) .news-date,
-.news-card:has(.news-talk-link:hover) .expertise-text:not(.news-talk) {
-	color: var(--color-muted);
-}
-
-.news-card:focus-visible .expertise-media {
-	outline: 1px solid var(--color-ink);
-	outline-offset: 4px;
-}
-
-.news-detail-shell {
-	color: var(--color-ink);
-}
-
-.news-detail-backdrop {
-	cursor: default;
-}
-
-.news-detail-panel {
-	isolation: isolate;
-	overscroll-behavior: contain;
-}
-
-/* Sits inside the image's top-right corner rather than straddling its edge. */
-.news-detail-close {
-	position: absolute;
-	top: calc(var(--panel-pad, 18px) + 14px);
-	right: calc(var(--panel-pad, 18px) + 14px);
-	z-index: 2;
-	width: 36px;
-	height: 36px;
-	display: grid;
-	place-items: center;
-	border: 1px solid rgba(255, 255, 255, 0.6);
-	border-radius: 999px;
-	background: rgba(255, 255, 255, 0.86);
-	backdrop-filter: blur(14px);
-	-webkit-backdrop-filter: blur(14px);
-	font-family: var(--font-mono);
-	font-size: 18px;
-	line-height: 1;
-	opacity: 0;
-	transform: translateY(-6px) rotate(-12deg);
-	transition: opacity 0.32s ease, transform 0.5s var(--ease-out-expo), background 0.24s ease;
-}
-
-.news-detail-close:hover,
-.news-detail-close:focus-visible {
-	background: var(--color-bg);
-	transform: rotate(90deg);
-}
-
-.news-detail-media {
-	width: 100%;
-	overflow: hidden;
-	background: var(--color-line-soft);
-}
-
-.news-detail-media img {
-	width: 100%;
-	height: auto;
-	object-fit: contain;
-}
-
-.news-detail-kicker:empty {
-	display: none;
-}
-
-.news-detail-kicker:empty + .news-detail-date {
-	margin-top: 0;
-}
-
-.news-detail-kicker {
-	font-family: var(--font-mono);
-	font-size: 11px;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
-	color: var(--color-muted);
-}
-
-.news-detail-date {
-	margin-top: 18px;
-	font-family: var(--font-mono);
-	font-size: 12px;
-	letter-spacing: 0;
-	color: var(--color-muted);
-}
-
-.news-detail-title {
-	margin-top: 14px;
-	font-size: clamp(30px, 4vw, 56px);
-	font-weight: 400;
-	line-height: 1.02;
-	letter-spacing: -0.04em;
-}
-
-.news-detail-summary {
-	margin-top: 22px;
-	max-width: 620px;
-	font-size: clamp(18px, 2vw, 24px);
-	line-height: 1.35;
-	letter-spacing: -0.025em;
-}
-
-.news-detail-body {
-	margin-top: 28px;
-	max-width: 620px;
-}
-
-.news-detail-body p {
-	font-size: 15px;
-	line-height: 1.62;
-	color: var(--color-ink-soft);
-}
-
-.news-detail-body p + p {
-	margin-top: 16px;
-}
-
-.news-detail-body a:not(.news-talk-link) {
-	color: inherit;
-	text-decoration: underline;
-	text-underline-offset: 3px;
-}
-
-.news-detail-body a:hover {
-	color: var(--color-ink);
-}
-
-.news-detail-body .news-talk-link {
-	text-decoration: none;
-}
-
-.news-detail-meta {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 10px;
-	margin-top: 28px;
-}
-
-.news-detail-pill {
-	border: 1px solid var(--color-line);
-	border-radius: 999px;
-	padding: 6px 10px;
-	font-family: var(--font-mono);
-	font-size: 11px;
-	letter-spacing: 0;
-	color: var(--color-muted);
-}
-
-@media (max-width: 809.98px) {
-	.news-detail-panel,
-	.news-variant-02-magazine-spread .news-detail-panel,
-	.news-variant-04-floating-lens .news-detail-panel,
-	.news-variant-05-index-reveal .news-detail-panel {
-		display: block;
-	}
-
-	.news-detail-content {
-		margin-top: 22px;
-	}
-
-	.news-detail-title {
-		font-size: 34px;
-	}
-
-	.news-variant-04-floating-lens .news-detail-shell {
-		padding: 14px;
-	}
-
-	.news-variant-04-floating-lens .news-detail-panel {
-		--panel-pad: 18px;
-		width: 100%;
-		max-height: calc(100dvh - 28px);
-		padding: var(--panel-pad);
-		border-radius: 18px;
-	}
-
-	.news-variant-04-floating-lens .news-detail-content {
-		padding: 20px 2px 4px;
-	}
-
-	.news-variant-04-floating-lens .news-detail-title {
-		font-size: clamp(26px, 7.5vw, 34px);
-	}
-
-	.news-detail-summary {
-		font-size: 17px;
-	}
-}
-
-
-/* News detail variant 04: floating lens */
-.news-variant-04-floating-lens .news-detail-shell {
-	position: fixed;
-	inset: 0;
-	z-index: 50;
-	display: grid;
-	place-items: center;
-	padding: clamp(20px, 5vw, 80px);
-	pointer-events: none;
-	visibility: hidden;
-	transition: visibility 0s linear 0.9s;
-}
-
-.news-variant-04-floating-lens .news-detail-shell.is-open {
-	pointer-events: auto;
-	visibility: visible;
-	transition-delay: 0s;
-}
-
-.news-variant-04-floating-lens .news-detail-backdrop {
-	position: absolute;
-	inset: 0;
-	background:
-		radial-gradient(circle at 50% 34%, rgba(28, 28, 28, 0.46), rgba(8, 8, 8, 0.74) 62%),
-		linear-gradient(180deg, rgba(20, 20, 20, 0.26), rgba(0, 0, 0, 0.52));
-	backdrop-filter: blur(22px) saturate(0.88);
-	opacity: 0;
-	transition: opacity 0.86s cubic-bezier(0.22, 1, 0.36, 1);
-	will-change: opacity;
-}
-
-.news-variant-04-floating-lens .news-detail-shell.is-open .news-detail-backdrop {
-	opacity: 1;
-}
-
-.news-variant-04-floating-lens .news-detail-panel {
-	--panel-pad: clamp(20px, 3vw, 34px);
-	position: relative;
-	width: min(860px, 100%);
-	max-height: min(780px, calc(100vh - 48px));
-	overflow: auto;
-	padding: var(--panel-pad);
-	background: rgba(255, 255, 255, 0.97);
-	border: 1px solid rgba(255, 255, 255, 0.5);
-	border-radius: 22px;
-	box-shadow:
-		0 48px 160px rgba(0, 0, 0, 0.56),
-		0 1px 0 rgba(255, 255, 255, 0.92) inset;
-	opacity: 0;
-	transform: translate3d(0, 40px, 0) scale(0.94);
-	transform-origin: center 60%;
-	transition:
-		opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-		transform 0.66s cubic-bezier(0.16, 1, 0.3, 1);
-	will-change: transform, opacity;
-}
-
-.news-variant-04-floating-lens .news-detail-shell.is-open .news-detail-panel {
-	opacity: 1;
-	transform: translate3d(0, 0, 0) scale(1);
-}
-
-.news-variant-04-floating-lens .news-detail-media {
-	border-radius: 18px;
-	transform: translate3d(0, 14px, 0);
-	opacity: 0;
-	transition:
-		opacity 0.5s ease 0.08s,
-		transform 0.66s cubic-bezier(0.16, 1, 0.3, 1) 0.06s;
-	will-change: transform, opacity;
-}
-
-.news-variant-04-floating-lens .news-detail-media img {
-	transform: scale(1.06);
-	transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-	will-change: transform;
-}
-
-.news-variant-04-floating-lens .news-detail-shell.is-open .news-detail-media {
-	opacity: 1;
-	transform: translate3d(0, 0, 0);
-}
-
-.news-variant-04-floating-lens .news-detail-shell.is-open .news-detail-media img {
-	transform: scale(1);
-}
-
-.news-variant-04-floating-lens .news-detail-content {
-	padding: clamp(20px, 3vw, 34px) clamp(4px, 1vw, 10px) 4px;
-}
-
-.news-variant-04-floating-lens .news-detail-content > * {
-	opacity: 0;
-	transform: translate3d(0, 18px, 0);
-	transition:
-		opacity 0.46s ease,
-		transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-	will-change: opacity, transform;
-}
-
-.news-variant-04-floating-lens .news-detail-shell.is-open .news-detail-content > * {
-	opacity: 1;
-	transform: translate3d(0, 0, 0);
-}
-
-.news-variant-04-floating-lens .news-detail-shell.is-open .news-detail-kicker { transition-delay: 0.16s; }
-.news-variant-04-floating-lens .news-detail-shell.is-open .news-detail-date { transition-delay: 0.2s; }
-.news-variant-04-floating-lens .news-detail-shell.is-open .news-detail-title { transition-delay: 0.26s; }
-.news-variant-04-floating-lens .news-detail-shell.is-open .news-detail-summary { transition-delay: 0.34s; }
-.news-variant-04-floating-lens .news-detail-shell.is-open .news-detail-body { transition-delay: 0.42s; }
-.news-variant-04-floating-lens .news-detail-shell.is-open .news-detail-meta { transition-delay: 0.48s; }
-
-.news-variant-04-floating-lens .news-detail-shell.is-open .news-detail-close {
-	opacity: 1;
-	transform: none;
-	transition-delay: 0.28s;
-}
-
-.news-variant-04-floating-lens .news-detail-shell.is-open .news-detail-close:hover,
-.news-variant-04-floating-lens .news-detail-shell.is-open .news-detail-close:focus-visible {
-	transform: rotate(90deg);
-}
-
-.news-variant-04-floating-lens .news-detail-title {
-	max-width: 680px;
-	font-size: clamp(36px, 5vw, 68px);
-}
 	</style>
 
 	<!-- Enables the reveal system only when JS is available; no-JS users see all content. -->
@@ -1949,12 +1488,12 @@ html.js .news-card[data-reveal].is-revealed:focus-visible {
 	</script>
 </head>
 
-<body class="news-experiment news-variant-04-floating-lens">
+<body>
 	<!-- ============================= HEADER / NAV ============================= -->
 	<header class="site-header" id="top">
 		<nav class="nav">
 			<a class="nav-link" href="#about">About</a>
-			<a class="nav-link" href="#news">News<span class="nav-count">[3]</span></a>
+			<a class="nav-link" href="#industry">Industry Work<span class="nav-count">[3]</span></a>
 			<a class="nav-link" href="#experience">Experience<span class="nav-count">[4]</span></a>
 			<a class="nav-link" href="#publications">Publications<span class="nav-count">[10]</span></a>
 			<a class="nav-link" href="#about">Contact</a>
@@ -1997,45 +1536,38 @@ html.js .news-card[data-reveal].is-revealed:focus-visible {
 			</div>
 		</section>
 
-		<!-- ============================= NEWS ============================= -->
-		<section class="section section--news" id="news">
-			<div class="section-aside">
-				<h2 class="section-title">News<span class="count">[3]</span></h2>
+		<!-- ============================= INDUSTRY WORK ============================= -->
+		<section class="section section--highlights section--industry" id="industry">
+			<div class="industry-head">
+				<h2 class="section-title">Industry Work<span class="count">[3]</span></h2>
+				<p class="industry-intro">I am a core contributor to the post-training of Alibaba’s video generation models, from&nbsp;Wan&nbsp;2.7 and Wan&nbsp;3.0 to the latest HappyWan.</p>
+				<p class="industry-talk"><span class="news-talk-label">Invited Talk</span>Presented Wan 3.0 on behalf of the Wan team at its <a class="news-talk-link" href="https://www.youtube.com/watch?v=ZNs_JhvlatY" target="_blank" rel="noopener"><svg class="news-talk-yt" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186 31.59 31.59 0 0 0 0 12a31.59 31.59 0 0 0 .502 5.814 3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136A31.59 31.59 0 0 0 24 12a31.59 31.59 0 0 0-.502-5.814z"/><path fill="#fff" d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>global launch livestream</a>.</p>
 			</div>
-			<div class="section-body">
-				<div class="expertise-grid news-grid">
-					<article class="expertise-card news-card" data-reveal data-news-card data-news-id="happywan" role="button" tabindex="0" aria-haspopup="dialog" aria-expanded="false" aria-label="Open news detail: HappyWan is released!">
-						<div class="expertise-media">
-							<img src="../assets/images/news/happywan.webp" alt="" width="1600" height="900" decoding="async">
-						</div>
-						<div class="news-card-copy">
-							<p class="news-date">December 2026</p>
-							<h3 class="expertise-name">HappyWan is released!</h3>
-							<p class="expertise-text">I was one of the core contributors to the model’s <span class="nowrap">post-training</span>.</p>
-						</div>
-					</article>
-					<article class="expertise-card news-card" data-reveal data-news-card data-news-id="wan30" role="button" tabindex="0" aria-haspopup="dialog" aria-expanded="false" aria-label="Open news detail: WAN 3.0 is released!">
-						<div class="expertise-media">
-							<img src="../assets/images/news/wan3.webp" alt="">
-						</div>
-						<div class="news-card-copy">
-							<p class="news-date">August 2026</p>
-							<h3 class="expertise-name">WAN 3.0 is released!</h3>
-							<p class="expertise-text">I was one of the core contributors to the model’s <span class="nowrap">post-training</span>.</p>
-							<p class="expertise-text news-talk"><span class="news-talk-label">Invited Talk</span>Represented the Wan team at the <a class="news-talk-link" href="https://www.youtube.com/watch?v=ZNs_JhvlatY" target="_blank" rel="noopener"><svg class="news-talk-yt" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186 31.59 31.59 0 0 0 0 12a31.59 31.59 0 0 0 .502 5.814 3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136A31.59 31.59 0 0 0 24 12a31.59 31.59 0 0 0-.502-5.814z"/><path fill="#fff" d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>Wan 3.0 Global Launch Live Session</a>.</p>
-						</div>
-					</article>
-					<article class="expertise-card news-card" data-reveal data-news-card data-news-id="wan" role="button" tabindex="0" aria-haspopup="dialog" aria-expanded="false" aria-label="Open news detail: WAN 2.7 is released!">
-						<div class="expertise-media">
-							<img src="../assets/images/news/wan27.avif" alt="">
-						</div>
-						<div class="news-card-copy">
-							<p class="news-date">April 2026</p>
-							<h3 class="expertise-name">WAN 2.7 is released!</h3>
-							<p class="expertise-text">I was one of the core contributors to the model’s <span class="nowrap">post-training</span>.</p>
-						</div>
-					</article>
-				</div>
+			<div class="industry-grid">
+				<article class="industry-card" data-reveal>
+					<div class="industry-media">
+						<img src="../assets/images/news/happywan.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">
+					</div>
+					<p class="industry-date">December 2026</p>
+					<h3 class="industry-name">HappyWan</h3>
+					<p class="industry-text">45-second videos in a single pass, guided by up to 70 omni-modal references.</p>
+				</article>
+				<article class="industry-card" data-reveal>
+					<div class="industry-media">
+						<img src="../assets/images/news/wan3.webp" alt="" loading="lazy" decoding="async">
+					</div>
+					<p class="industry-date">August 2026</p>
+					<h3 class="industry-name">Wan 3.0</h3>
+					<p class="industry-text">Native 30-second storytelling with omni-modal references and synchronized audio.</p>
+				</article>
+				<article class="industry-card" data-reveal>
+					<div class="industry-media">
+						<img src="../assets/images/news/wan27.avif" alt="" loading="lazy" decoding="async">
+					</div>
+					<p class="industry-date">April 2026</p>
+					<h3 class="industry-name">Wan 2.7</h3>
+					<p class="industry-text">A full-stack creative toolkit with upgraded visual quality and realism.</p>
+				</article>
 			</div>
 		</section>
 
@@ -2277,24 +1809,6 @@ html.js .news-card[data-reveal].is-revealed:focus-visible {
 
 	<div class="pub-lens" data-pub-lens aria-hidden="true">
 		<div class="pub-lens-media"><img alt="" data-pub-lens-img></div>
-	</div>
-
-	<div class="news-detail-shell" data-news-detail aria-hidden="true">
-		<button class="news-detail-backdrop" type="button" data-news-close aria-label="Close news detail"></button>
-		<article class="news-detail-panel" role="dialog" aria-modal="true" aria-labelledby="news-detail-title">
-			<button class="news-detail-close" type="button" data-news-close data-news-close-primary aria-label="Close news detail">×</button>
-			<div class="news-detail-media">
-				<img data-news-detail-image src="../assets/images/news/wan27.avif" alt="">
-			</div>
-			<div class="news-detail-content">
-				<p class="news-detail-kicker" data-news-detail-kicker></p>
-				<p class="news-detail-date" data-news-detail-date>April 2026</p>
-				<h2 class="news-detail-title" id="news-detail-title" data-news-detail-title>WAN 2.7 is launched!</h2>
-				<p class="news-detail-summary" data-news-detail-summary></p>
-				<div class="news-detail-body" data-news-detail-body></div>
-				<div class="news-detail-meta" data-news-detail-meta></div>
-			</div>
-		</article>
 	</div>
 
 	<script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
@@ -2658,193 +2172,6 @@ html.js .news-card[data-reveal].is-revealed:focus-visible {
 			}
 		});
 	});
-
-	/* ----------------------------------------------------------------------
-	   News detail experiments
-	   ---------------------------------------------------------------------- */
-	const NEWS_DETAILS = {
-		happywan: {
-			kicker: '',
-			date: 'December 2026',
-			title: 'HappyWan is released!',
-			image: '../assets/images/news/happywan.webp',
-			summary: 'HappyWan, Alibaba\u2019s next-generation video generation model, is now released.',
-			body: [
-				'I was one of the core contributors to the model\u2019s post-training.',
-				'HappyWan generates complete 45-second videos in a single pass, guided by up to 70 omni-modal references, with precise editing and support for dozens of languages. Try it at <a class="news-talk-link" href="https://www.happywan.com/" target="_blank" rel="noopener">happywan.com</a>.'
-			],
-			tags: []
-		},
-		wan30: {
-			kicker: '',
-			date: 'August 2026',
-			title: 'WAN 3.0 is released!',
-			image: '../assets/images/news/wan3.webp',
-			summary: 'WAN 3.0, our next-generation video generation model from Tongyi Lab, is now released.',
-			body: [
-				'I was one of the core contributors to the model\u2019s post-training.',
-				'WAN 3.0 supports unified multimodal inputs and can generate coherent videos up to 30 seconds long in a single pass.',
-				'<span class="news-talk-label">Invited Talk</span>Represented the Wan team at the <a class="news-talk-link" href="https://www.youtube.com/watch?v=ZNs_JhvlatY" target="_blank" rel="noopener"><svg class="news-talk-yt" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186 31.59 31.59 0 0 0 0 12a31.59 31.59 0 0 0 .502 5.814 3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136A31.59 31.59 0 0 0 24 12a31.59 31.59 0 0 0-.502-5.814z"/><path fill="#fff" d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>Wan 3.0 Global Launch Live Session</a>.'
-			],
-			tags: []
-		},
-		wan: {
-			kicker: '',
-			date: 'April 2026',
-			title: 'WAN 2.7 is released!',
-			image: '../assets/images/news/wan27.avif',
-			summary: 'WAN 2.7, our latest video generation model from Tongyi Lab, is now released.',
-			body: [
-				'WAN 2.7 is the newest iteration of our video generation model. As one of the core contributors to the post-training stage, I focused on improving the model\u2019s visual quality, realism, and aesthetics.'
-			],
-			tags: []
-		}
-	};
-
-	const newsCards = Array.from(document.querySelectorAll('[data-news-card]'));
-	const newsDetail = document.querySelector('[data-news-detail]');
-	const newsDetailPanel = newsDetail ? newsDetail.querySelector('.news-detail-panel') : null;
-	let activeNewsCard = null;
-	let newsDetailTouchY = null;
-	let lockedScrollY = 0;
-
-	function getVisualScrollY() {
-		if (lenis && typeof lenis.scroll === 'number') return lenis.scroll;
-		if (lenis && typeof lenis.animatedScroll === 'number') return lenis.animatedScroll;
-		return window.scrollY || window.pageYOffset || 0;
-	}
-
-	function lockPageScroll() {
-		lockedScrollY = getVisualScrollY();
-		window.scrollTo(0, lockedScrollY);
-		if (lenis && typeof lenis.scrollTo === 'function') {
-			lenis.scrollTo(lockedScrollY, { immediate: true, force: true });
-		}
-		if (lenis && typeof lenis.stop === 'function') {
-			lenis.stop();
-		}
-	}
-
-	function unlockPageScroll() {
-		window.scrollTo(0, lockedScrollY);
-		if (lenis && typeof lenis.scrollTo === 'function') {
-			lenis.scrollTo(lockedScrollY, { immediate: true, force: true });
-		}
-		if (lenis && typeof lenis.start === 'function') {
-			lenis.start();
-		}
-	}
-
-	function scrollNewsPanel(deltaY) {
-		if (!newsDetailPanel) return;
-		newsDetailPanel.scrollTop += deltaY;
-	}
-
-	function isNewsDetailOpen() {
-		return Boolean(newsDetail && newsDetail.classList.contains('is-open'));
-	}
-
-	function interceptNewsWheel(e) {
-		if (!isNewsDetailOpen()) return;
-		e.preventDefault();
-		e.stopPropagation();
-		if (typeof e.stopImmediatePropagation === 'function') {
-			e.stopImmediatePropagation();
-		}
-		if (newsDetailPanel && newsDetailPanel.contains(e.target)) {
-			scrollNewsPanel(e.deltaY);
-		}
-	}
-
-	function interceptNewsTouchStart(e) {
-		if (!isNewsDetailOpen()) return;
-		newsDetailTouchY = e.touches && e.touches.length ? e.touches[0].clientY : null;
-	}
-
-	function interceptNewsTouchMove(e) {
-		if (!isNewsDetailOpen()) return;
-		e.preventDefault();
-		e.stopPropagation();
-		if (typeof e.stopImmediatePropagation === 'function') {
-			e.stopImmediatePropagation();
-		}
-		if (newsDetailPanel && newsDetailPanel.contains(e.target) && newsDetailTouchY !== null && e.touches && e.touches.length) {
-			const y = e.touches[0].clientY;
-			scrollNewsPanel(newsDetailTouchY - y);
-			newsDetailTouchY = y;
-		}
-	}
-
-	function fillNewsDetail(item) {
-		if (!newsDetail || !item) return;
-		const media = newsDetail.querySelector('[data-news-detail-image]');
-		const kicker = newsDetail.querySelector('[data-news-detail-kicker]');
-		const date = newsDetail.querySelector('[data-news-detail-date]');
-		const title = newsDetail.querySelector('[data-news-detail-title]');
-		const summary = newsDetail.querySelector('[data-news-detail-summary]');
-		const body = newsDetail.querySelector('[data-news-detail-body]');
-		const meta = newsDetail.querySelector('[data-news-detail-meta]');
-
-		if (media) {
-			media.src = item.image;
-			media.alt = item.title;
-		}
-		if (kicker) kicker.textContent = item.kicker;
-		if (date) date.textContent = item.date;
-		if (title) title.textContent = item.title;
-		if (summary) summary.textContent = item.summary;
-		if (body) body.innerHTML = item.body.map((p) => `<p>${p}</p>`).join('');
-		if (meta) meta.innerHTML = item.tags.map((tag) => `<span class="news-detail-pill">${tag}</span>`).join('');
-	}
-
-	function openNewsDetail(id, card) {
-		const item = NEWS_DETAILS[id];
-		if (!newsDetail || !item) return;
-		activeNewsCard = card || null;
-		fillNewsDetail(item);
-		newsDetail.classList.add('is-open');
-		newsDetail.setAttribute('aria-hidden', 'false');
-		newsCards.forEach((c) => c.setAttribute('aria-expanded', String(c === card)));
-		document.documentElement.classList.add('news-detail-open');
-		lockPageScroll();
-	}
-
-	function closeNewsDetail() {
-		if (!newsDetail || !newsDetail.classList.contains('is-open')) return;
-		newsDetail.classList.remove('is-open');
-		newsDetail.setAttribute('aria-hidden', 'true');
-		document.documentElement.classList.remove('news-detail-open');
-		unlockPageScroll();
-		newsCards.forEach((c) => c.setAttribute('aria-expanded', 'false'));
-		activeNewsCard = null;
-	}
-
-	newsCards.forEach((card) => {
-		card.addEventListener('click', (e) => {
-			if (e.target.closest('a')) return;
-			const sel = window.getSelection();
-			if (sel && !sel.isCollapsed) return;
-			openNewsDetail(card.dataset.newsId, card);
-		});
-		card.addEventListener('keydown', (e) => {
-			if (e.key === 'Enter' || e.key === ' ') {
-				e.preventDefault();
-				openNewsDetail(card.dataset.newsId, card);
-			}
-		});
-	});
-
-	if (newsDetail) {
-		newsDetail.querySelectorAll('[data-news-close]').forEach((control) => {
-			control.addEventListener('click', closeNewsDetail);
-		});
-		window.addEventListener('wheel', interceptNewsWheel, { capture: true, passive: false });
-		window.addEventListener('touchstart', interceptNewsTouchStart, { capture: true, passive: true });
-		window.addEventListener('touchmove', interceptNewsTouchMove, { capture: true, passive: false });
-		document.addEventListener('keydown', (e) => {
-			if (e.key === 'Escape') closeNewsDetail();
-		});
-	}
 
 })();
 	</script>
